@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/features/Demo/DemoRoot.cs" id="1_root"]
+[ext_resource type="Script" path="res://src/features/Sky/Skyscape.cs" id="2_sky"]
+[ext_resource type="PackedScene" path="res://src/features/Demo/ui/ParameterPanel.tscn" id="3_panel"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+
+[sub_resource type="FastNoiseLite" id="waves"]
+noise_type = 1
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="wave_normals"]
+width = 1024
+height = 1024
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("waves")
+
+[sub_resource type="StandardMaterial3D" id="sea"]
+albedo_color = Color(0.015, 0.05, 0.08, 1)
+roughness = 0.18
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = SubResource("wave_normals")
+uv1_scale = Vector3(600, 600, 600)
+texture_filter = 5
+
+[sub_resource type="PlaneMesh" id="sea_plane"]
+material = SubResource("sea")
+size = Vector2(60000, 60000)
+
+[node name="DemoRoot" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+
+[node name="Skyscape" type="Node" parent="." node_paths=PackedStringArray("Environment", "Sun")]
+script = ExtResource("2_sky")
+Environment = NodePath("../WorldEnvironment")
+Sun = NodePath("../Sun")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+mesh = SubResource("sea_plane")
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 60.0
+far = 60000.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Panel" parent="Ui" instance=ExtResource("3_panel")]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 448.0
+offset_bottom = -8.0
+grow_vertical = 2
+Title = "Sky"

@@ -1,0 +1,11 @@
+// An example of a painted cloud layer, 40 km square around the origin (example.png: red coverage, green cloud type,
+// blue a storm tower, alpha how far the paint replaces the sky preset's clouds). A few puffs overhead, a clear lane
+// toward -x (the sun in the sunset preset) and a heavy bank to the north-west. Everything transparent keeps the
+// preset's random clouds.
+{
+  "id": "example",
+  "image": "example.png",
+  "center": [0, 0],
+  "size": 40000,
+  "strength": 1
+}

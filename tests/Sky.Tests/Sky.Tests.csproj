@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/features/Sky/Core/**/*.cs" Exclude="../../src/**/*Tests.cs" LinkBase="src/features/Sky/Core" />
+    <Compile Include="../../src/**/*Tests.cs" LinkBase="src" />
+    <None Include="../../src/features/Sky/presets/**/*.json" LinkBase="presets" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" Version="1.75.0" />
+  </ItemGroup>
+  <Import Project="../../standards/csharp/CSharp.props" />
+  <ItemGroup>
+    <Compile Include="../../standards/godot/GuardTests.cs" LinkBase="standards" />
+  </ItemGroup>
+</Project>
