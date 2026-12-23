@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <Nullable>disable</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/features/Sky/Core/**/*.cs" Exclude="../../src/**/*Tests.cs" LinkBase="src/features/Sky/Core" />
