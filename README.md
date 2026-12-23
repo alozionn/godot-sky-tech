@@ -1,8 +1,8 @@
-# Volumetric Sky for Godot 4.7 (C#)
+# Volumetric Sky for Godot 4.8 (C#)
 
 ![The same sunset in the three cloud styles, top to bottom: realistic, painted, anime](docs/sunset_styles.png)
 
-A drop-in sky drawn in 3D, in place of a panorama, for Godot 4.7 .NET (Forward+): a physically based atmosphere,
+A drop-in sky drawn in 3D, in place of a panorama, for Godot 4.8 .NET (Forward+): a physically based atmosphere,
 raymarched clouds you can fly up through, cirrus, stars, a moon and a ringed planet. The clouds come in three styles,
 **realistic**, **painted** and **anime**, and any style works with any sky. All sky passes together take 0.8–1.1 ms at
 1080p on an RX 9070 XT with clouds filling the view.
@@ -22,7 +22,7 @@ Both sheets were captured in the terrain demo that uses this sky; the island and
 
 ## Drop-in usage
 
-1. Copy `src/features/Sky/` into your Godot 4.7 C# project **at the same path**, `res://src/features/Sky/`: the code
+1. Copy `src/features/Sky/` into your Godot 4.8 C# project **at the same path**, `res://src/features/Sky/`: the code
    loads its shaders and presets by that path.
 2. Open the project once (or run `--headless --import`) so Godot compiles the shaders.
 3. Add a node with the `Skyscape.cs` script to a scene that has a `WorldEnvironment` and a `DirectionalLight3D`, and
