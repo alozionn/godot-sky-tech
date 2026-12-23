@@ -10,7 +10,7 @@
     <None Include="../../src/features/Sky/presets/**/*.json" LinkBase="presets" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="TUnit" Version="1.75.0" />
+    <PackageReference Include="TUnit" Version="1.95.10" />
   </ItemGroup>
   <Import Project="../../standards/csharp/CSharp.props" />
   <ItemGroup>
